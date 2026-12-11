@@ -70,7 +70,7 @@ runs:
   steps:
     - name: Install Nix
       if: inputs.install-nix == 'true'
-      uses: cachix/install-nix-action@13d8dd58da0234aa297dedd986986ccb8e7f3e24 # v31.11.1
+      uses: cachix/install-nix-action@382a9ed9481c7c1f94f68b72ef105b3417c73877 # v32.1.0
       with:
         extra_nix_config: ${{ inputs.nix-config }}
         github_access_token: ${{ inputs.github-access-token }}
@@ -81,7 +81,7 @@ runs:
     # mainly paths the job builds are pushed. Otherwise cachix-action falls back
     # to scanning the store, which also pushes paths substituted during the job.
     - name: Use the binary caches
-      uses: cachix/cachix-action@38b082610b782e7e93e209c35fd730d399dee866 # v17
+      uses: cachix/cachix-action@982fc1dcbd6f7b2fc2fffb14df5755bd482f4a1d # v18.0.0
       with:
         name: ${{ inputs.cachix-cache || 'devenv' }}
         extraPullNames: ${{ inputs.cachix-cache && (inputs.cachix-caches && format('devenv,{0}', inputs.cachix-caches) || 'devenv') || inputs.cachix-caches }}
